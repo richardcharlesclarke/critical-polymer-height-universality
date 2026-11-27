@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Disorder universality and one-point fluctuations of the critical two-dimensional polymer height",
+  "datePublished": "2026-11-27",
+  "inLanguage": "en",
+  "version": "1.0.0",
+  "url": "https://github.com/richardcharlesclarke/critical-polymer-height-universality/releases/tag/v1.0.0",
+  "creativeWorkStatus": "Preprint",
+  "description": "Comparison of log partition functions of the critical two-dimensional directed polymer at matched weight variance, and its consequences for the continuum height and single-site fluctuations on the simple symmetric square lattice.",
+  "contributor": {
+    "@type": "Role",
+    "roleName": "Research direction and correspondence",
+    "contributor": {
+      "@type": "Person",
+      "name": "Richard Clarke",
+      "honorificPrefix": "Dr",
+      "email": "richardcharlesclarke@gmail.com"
+    }
+  },
+  "creditText": "Dr Richard Clarke directed the research. OpenAI Codex and its Astra collaborators developed the proof arguments and drafted the manuscript. Claude performed an independent AI review.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v1.0.0/manuscript.pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v1.0.0/manuscript.tex"
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Disorder universality and one-point fluctuations of the critical two-dimensional polymer height},pdfauthor={Richard Clarke}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}\newcommand{\G}{\mathrm G}
+\newcommand{\HS}{H^{-s}_{\mathrm{loc}}(\R^2)}
+\newcommand{\fn}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\title{Disorder universality and one-point fluctuations\texorpdfstring{\\}{ }of the critical two-dimensional polymer height}
+\author{Research direction and correspondence\\Dr Richard Clarke\\
+\small\href{mailto:richardcharlesclarke@gmail.com}{richardcharlesclarke@gmail.com}}
+\date{Private research draft \(\cdot\) 27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Berger et al.\ constructed the critical two-dimensional KPZ height as a limit of Gaussian-disordered directed polymers. We prove convergence to the same height for i.i.d.\ site disorder with finite variance and one positive exponential moment. The convergence holds in every local spatial Sobolev space of negative order, jointly at finitely many positive times and bounded continuous initial heights and jointly with the underlying stochastic heat flow. At matched weight variance, finite vectors of spatial height measurements, down to individual lattice sites, agree asymptotically in second Wasserstein distance. At an individual site and flat initial height the fluctuations are asymptotically Gaussian on the \(\sqrt{\log\log N}\) scale. For flat data the mean is \(-\tfrac12\log\log N+O(1)\) and the variance is asymptotic to \(\log\log N\). For the simple symmetric square-lattice walk these conclusions give an analogue of the one-point statistics asked for by Caravenna, Sun and Zygouras for an aperiodic walk. The Gaussian single-site case follows from a moment estimate of Berger et al.\ Our comparison extends these conclusions to the stated disorder class. The proof erases the last \(N^a\) disorder layers and compares the remaining masses site by site. Heat-kernel spreading makes the sum of the third-order replacement errors small. An estimate for short random-walk bridges controls the logarithmic cost of restoring the erased disorder as \(a\) tends to zero.
+\end{abstract}
+
+\section{The critical height and the comparison theorem}
+Let \(S\) be simple symmetric nearest-neighbour walk on \(\Z^2\), with transition probabilities \(q_n(z)\). The site variables \(X_{j,z}\) are independent copies of a nonconstant random variable \(X\), assumed standardized so that \(\E X=0\), \(\E X^2=1\). Our sole tail assumption is
+\begin{equation}\label{exp}
+             \E e^{\eta X}<\infty \quad\text{for some }\eta>0 .
+\end{equation}
+Write \(\lambda_X(b)=\log\E e^{bX}\). Fix \(\vartheta\in\R\) and let \(\vartheta_N\to\vartheta\). Define
+\begin{equation}\label{critical}
+ R_N=\sum_{j=1}^N q_{2j}(0)\sim\pi^{-1}\log N,\qquad
+ v_N=\frac{1}{R_N}\left(1+\frac{\vartheta_N}{\log N}\right),\qquad
+ W_{j,z}=e^{\beta_N X_{j,z}-\lambda_X(\beta_N)} .
+\end{equation}
+Choose the small positive \(\beta_N\) such that \(\Var W_{j,z}=v_N\). Indeed \(\Var W=e^{\lambda_X(2\beta)-2\lambda_X(\beta)}-1=\beta^2(1+o(1))\) by the one-sided expansion \(\lambda_X(\beta)=\beta^2/2+o(\beta^2)\). It is strictly increasing for small positive \(\beta\) since \(\lambda_X^{\prime}\) is strictly increasing there. The one-sided expansion uses only the second moment on the negative tail and \eqref{exp} on the positive tail. All asymptotic statements concern sufficiently large \(N\). For Gaussian disorder use the same \(v_N\), so \(\beta_{\G,N}^2=\log(1+v_N)\).
+
+We use the cell and endpoint conventions of Berger et al.\ \cite{KPZ}. Write \(n=[Nt]=2\lceil Nt/2\rceil\). For even-lattice \(x\) let \(C_N(x)\) be its Voronoi cell in continuum coordinates, with site position \(\sqrt{2/N}\,x\) and cell area \(4/N\). For a bounded continuous initial height \(h\) put
+\[
+ f_{N,h}(x)=\frac{N}{4}\int_{C_N(x)}e^{h(y)}\,dy .
+\]
+Let \(U_n^h(x)\) be the partition mass at \(x\) from these initial weights:
+\begin{equation}\label{model}
+ U_n^h(x)=\sum_y f_{N,h}(y)\,
+  E_y\!\left[\ind_{\{S_n=x\}}\prod_{j=1}^n W_{j,S_j}\right].
+\end{equation}
+The walk expectation is denoted \(E_y\); \(\E\) integrates the environment. For \(h=0\), write \(U_n=U_n^0\). Define \(c_N^X(t)=\E\log U_n(x)\), independent of the even site \(x\). The height on \(C_N(x)\) is
+\[
+       H_N^X(t,h)=\log U_n^h(x)-c_N^X(t).
+\]
+The same centring is used for all profiles at a given time.
+
+\begin{theorem}\label{main}
+Under \eqref{exp}--\eqref{critical}, let \((t_i,h_i)_{1\le i\le k}\) be a fixed finite list in \((0,\infty)\times C_b(\R^2)\). For every \(s>0\),
+\[
+ \big(H_N^X(t_i,h_i)\big)_{i=1}^k
+ \ \xrightarrow{\ d\ }\ 
+ \big(\mathscr H_{t_i}^{\vartheta}(h_i)\big)_{i=1}^k
+ \quad\text{in }(\HS)^k .
+\]
+Here \(\mathscr H^\vartheta\) is the coupled critical KPZ height of \cite[Theorem 1.2]{KPZ}. For every fixed \(t>0\),
+\begin{equation}\label{centering}
+                  c_N^X(t)-c_N^\G(t)\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\begin{proposition}[Comparison without a continuum limit]\label{standalonecompare}
+Let \(X,Y\) be any two fixed raw disorder laws satisfying \eqref{exp}, with
+mean zero, variance one, and positive weights tuned to the same \(v_N\)
+in \eqref{critical}. Fix \(k\), times \(t_i>0\), profiles \(h_i\in C_b(\R^2)\)
+and \(B<\infty\). For deterministic signed weights \(b_{i,x}\) on the even
+lattice define the vector of log masses
+\[
+ J_N^X(b)=\big(\textstyle\sum_x b_{i,x}\log U_{[Nt_i]}^{h_i,X}(x)\big)_{i=1}^k .
+\]
+For the first Wasserstein distance on \(\R^k\),
+\[
+ \sup_{\max_i\sum_x|b_{i,x}|\le B}
+   W_1(\mathcal L(J_N^X(b)),\mathcal L(J_N^Y(b)))\longrightarrow0 .
+\]
+The same conclusion holds after each summand is centred by its own law's
+flat centring constant, and \(c_N^X(t)-c_N^Y(t)\to0\) for each fixed \(t>0\).
+The supremum allows the probes to vary with \(N\), including deterministic
+point evaluations, differences of point evaluations and averages over
+shrinking balls. It concerns a fixed finite number of probes at a time.
+\end{proposition}
+
+Theorem~\ref{main} includes both orientations of every fixed nondegenerate Bernoulli law, unbounded discrete laws satisfying \eqref{exp}, and laws with a polynomial negative tail of finite variance. The moment assumptions coincide with the normalized disorder assumptions in \cite[eq.~(1.1)]{SHF}. In this class the ratio \(\E|W-1|^3/v_N^{3/2}\) can diverge. Our comparison uses \(\E|W-1|^3=o(v_N)\) in Lemma~\ref{inverse}, and bounds the raw moments \(\E W^j\) in Lemma~\ref{hybrid}. The high-moment input from \cite{SHF} is applied to a bounded auxiliary law. At flat initial height the limit tested against any nonzero nonnegative smooth compactly supported function is non-Gaussian by \cite[Theorem 1.6]{KPZ}.
+
+To see which tail information the logarithm requires, take a nonconstant raw law with bounded positive side and \(\PP(X<-u)\asymp u^{-2}(\log u)^{-2}\) for large \(u\), then centre and standardize it. Its variance is finite, but its third absolute moment and every negative exponential moment are infinite. At any positive lattice horizon the point-ending flat mass factors as \(U_n(x)=W_{n,x}A_{n,x}\), where \(A_{n,x}>0\) uses only earlier disorder. Thus \(\E[U_n(x)^{-q}]=\infty\) for every \(q>0\). Theorem~\ref{main} still identifies its centred height. The logarithmic cost estimate in Lemma~\ref{inverse} accounts for precisely this case.
+
+The universal limit of the partition functions as measures was proved by Caravenna, Sun and Zygouras \cite{SHF}. Weak convergence of the measures does not permit a logarithm before spatial integration. For example, put densities \(1+A\) and \(1-A\) on alternating shrinking strips, with a single random \(A\) taking values \(0\) and \(1/2\). All sample measures converge locally weakly to Lebesgue measure, whereas a spatial average of the log against a test of integral one tends to the random variable \(\tfrac12\log(1-A^2)\), also random after subtracting its mean. The Gaussian height construction handles this difficulty using estimates specific to convex functions of Gaussian variables. We use some of those estimates in auxiliary Gaussian environments. Earlier subcritical height results \cite{EW} address a different scaling window with Gaussian fluctuations.
+
+\paragraph{Dependence on the Gaussian construction.}Proposition~\ref{standalonecompare} and the centring comparison use
+the published Gaussian convexity theorem of Chen~\cite{chen} and
+critical polymer moment estimates~\cite{SHF}; they require neither
+existence nor identification of a Gaussian continuum height.
+The field convergence uses two inputs from the original preprint~\cite{KPZ}: the Gaussian Sobolev bound
+(Lemma~6.4, eq.~(6.12)) and identification of the limiting Gaussian-lattice
+height (Theorem~1.2, eq.~(1.20)). The one-point limit below uses their Proposition~4.1 on Gaussian moments, and its joint independence statement additionally uses their bound (6.8). The identification with the common
+heat flow also uses the regularised continuum approximation (1.19)
+and the marginal discrete approximation in Section~5 there, as detailed
+below. The non-Gaussianity assertion for the limiting flat height is
+from their Theorem~1.6. Those Gaussian height results are inputs to
+this paper. Appendix~C of~\cite{KPZ} describes substantial generative-AI
+contributions, the authors' assessment and revision of the arguments,
+and their responsibility for the final mathematical claims.
+
+The comparison below uses \(m=[N^a]\), first with \(a>0\) fixed and small, and finally \(a\downarrow0\). Constants may depend on the fixed law, \(\vartheta\), a fixed upper time horizon \(T_0\) and the uniform bounds of the finitely many profiles. Constants in the replacement estimates may depend on \(a\); the bounds used when restoring the last \(m\) layers have constants independent of small \(a\). All observations share their original space-time sites.
+
+\section{Moment estimates for the full mass}
+
+For a free-end walk of duration \(T\le T_0N\) from a probability measure \(\nu\), write \(M_T(v;\nu)\) for its annealed second moment at weight variance \(v\). The estimates below include the reversed endpoint convention, where the initial weight is included and the last one is omitted. We only need finite-support \(\nu\). Set \(L=\log N\) and \(v=v_N\).
+
+\begin{lemma}[Marked collisions]\label{coll}
+Uniformly over these horizons and starts,
+\[
+                   M_T(v;\nu)\le C L,\qquad M'_T(v;\nu)\le C L^3 .
+\]
+\end{lemma}
+\begin{proof}
+Put \(r_j=q_{2j}(0)\), and let \(M_T(w)\) denote the point-start moment with arrival weights. The two-walk replica expansion gives
+\[
+ M_T(w)=\sum_{k\ge0}w^k c_{k,T},\qquad
+ c_{k,T}=\sum_{\substack{j_1,\ldots,j_k\ge1\\j_1+\cdots+j_k\le T}}
+                 \prod_{\ell=1}^k r_{j_\ell},\qquad c_{0,T}=1 .
+\]
+Here \(j_\ell\) are gaps between successively selected collision times. For a probability start \(\nu\) the first factor becomes \(\|\nu*q_{j_1}\|_2^2\le\|q_{j_1}\|_2^2=r_{j_1}\), by the convolution inequality. The subsequent factors are unchanged because two walks at a selected collision start the next gap from the same site. For each \(k\ge1\) and \(p=1,\ldots,k\), split the gap sequence after its \(p\)th collision. Relaxing the common length bound to separate bounds of \(T\) on prefix and suffix gives \(c_{k,T}\le c_{p,T}c_{k-p,T}\). Summing over all positions of the mark yields
+\[
+      wM_T'(w)\le\sum_{k\ge1}w^k\sum_{p=1}^k c_{p,T}c_{k-p,T}
+                   =(M_T(w)-1)M_T(w).
+\]
+At \(T_*=\lceil T_0N\rceil\) and \(w=v_N\), the critical point-start moment is \(O(L)\) by the published critical renewal estimate in \cite[eq.~(1.32)]{moments}. Indeed \(R_{T_*}-R_N=O_{T_0}(1)\) by the return-kernel bound, so the effective window parameter at \(T_*\) stays bounded. Nonnegativity of the coefficients bounds the moment and derivative at each shorter horizon by those at \(T_*\). For departure weights, a selected time-zero collision has probability \(\sum_z\nu(z)^2\le1\), and leaves a point-start continuation. Thus the departure polynomial is bounded coefficientwise by \((1+w)M_{T_*}(w)\), including its derivative. Since \(v_N\asymp L^{-1}\), the asserted bounds follow.
+\end{proof}
+
+\begin{lemma}[Comparison of a logarithmic cost]\label{inverse}
+Define
+\[
+ h_*(u)=\begin{cases}0,&u\le0,\\ u^2-2u+2-2e^{-u},&u>0,\end{cases}
+ \qquad g(t)=-t+h_*(-t).
+\]
+Let \(A\) be a positive partition mass, a finite nonnegative sum of path products with each site appearing at most once per path. For any fixed \(\delta>0\), and for all sufficiently small target variances \(v\),
+\begin{equation}\label{gcomp}
+        \E g(\log A_X(v))\le \E g(\log A_\G((1+\delta)v)).
+\end{equation}
+If the deterministic coefficients have sum one, then
+\begin{equation}\label{gcost}
+ \E(\log_- A_X(v))^2
+ \le C\big(\E[A_\G((1+\delta)v)^2]-1\big).
+\end{equation}
+Here \(\log_-r=\max(0,-\log r)\). Both assertions apply to Gaussian target sites as well.
+\end{lemma}
+\begin{proof}
+Condition on all weights except one. Changing its value to \(w\) gives the mass \(A_0 S_d(w)\), where \(A_0=A(1)>0\), \(S_d(w)=1+d(w-1)\), and \(0\le d\le1\) is its conditional visit probability. Put \(b=\log A_0\), \(b_-=\max(-b,0)\), and \(f(w)=g(b+\log S_d(w))\). The function \(h_*\) is nonnegative, increasing, convex and \(C^2\), with \(0\le h_*''\le2\) and bounded third derivative almost everywhere. At one,
+\[
+ f''(1)=d^2(g''-g')(b)\asymp d^2(1+b_-).
+\]
+Indeed \(g'=-1-h_*'(-t)\), \(g''=h_*''(-t)\), and \(1+h_*'(u)\asymp 1+u_+\). Almost everywhere,
+\[
+ f'''(w)=d^3 S_d(w)^{-3}(g'''-3g''+2g')(b+\log S_d(w)).
+\]
+If \(S_d(w)\ge1/2\), then also along the segment from one to \(w\) the absolute third derivative is bounded by \(C f''(1)\), since \((b+\log S_d)_-\le b_-+\log 2\). For the target,
+\(\E|W-1|^3=o(v)\). On the positive side the third moment is \(O(\beta_N^3)\) by \eqref{exp}. On the negative side \(0\le(1-W)_+\le\min(1,\beta_N X_-+\lambda_X(\beta_N))\); dividing its cube by \(\beta_N^2\), dominated convergence uses \(\E X_-^2<\infty\).
+
+The remaining event satisfies \(d>1/2,\ W<1/2\). Since \(W\le S_d(W)\le1\), the absolute increment \(|f(W)-f(1)|\), together with its removed first- and second-order Taylor terms, is bounded by \(C f''(1)(1+|\log W|^2)\). This follows by integrating \(|g'(t)|\le C(1+t_-)\), and using \(|W-1|\le1\) and \(d>1/2\). The event implies \(\beta_N X_-\ge c>0\) for large \(N\). Hence
+\[
+ \E\!\left[(1+|\log W|^2)\ind_{\{W<1/2\}}\right]
+ \le C\beta_N^2 \E[(1+X_-^2)\ind_{\{X_-\ge c/\beta_N\}}]=o(v).
+\]
+It follows, uniformly in \(d,b\), that \(\E f(W)=f(1)+f''(1)v/2+o(v)f''(1)\). The same estimate holds for Gaussian raw disorder. The excess variance \(\delta v\) absorbs both remainders. For \(d=0\) the test is constant. Conditional replacement and iteration prove \eqref{gcomp}. Integrability for a fixed lattice follows by Jensen along paths on the negative side and the annealed first moment on the positive side. The truncation of \(\E[X_-^2\ind_{\{X_-\ge c/\beta_N\}}]\) above tends to zero at a law-dependent rate. The threshold at which a fixed inflation \(\delta v\) absorbs the two remainders can therefore depend strongly on the lower tail. The lemma gives an asymptotic comparison and yields no uniform finite-size threshold or rate for the height convergence.
+
+For \(z>0\) elementary calculus gives
+\[
+ (\log_- z)^2\le C\,[z-1+g(\log z)],\qquad
+ g(\log z)\le-\log z+C(z^{-1}-1+\log z).
+\]
+For the first inequality use \(z-1-\log z\) near one and \(h_*(-\log z)\) as \(z\downarrow0\). For the second, \(h_*(u)\le u_+^2\le C(e^u-1-u)\) when \(u\ge0\). Now \(A_X,A_\G\) have mean one, \(-\log z\le z^{-1}-1\), and \(\E\log A_\G\le0\). Consequently \eqref{gcomp} bounds the left side of \eqref{gcost} by \(C(\E A_\G^{-1}-1)\) at the inflated variance. For a unit-mean positive Gaussian partition mass,\(F=\log A_\G\) is a
+finite log-sum-exp of affine Gaussian functions and is therefore convex,
+with all positive exponential moments. By Chen's Gaussian convexity
+theorem~\cite[Theorem~1]{chen}, \(\Phi(q)=q^{-1}\log\E e^{qF}\) is
+convex on \(\R\) with its continuous extension at zero. As
+\(1=(-1)/3+2(2)/3\),
+\[
+ 0=3\Phi(1)\le\Phi(-1)+2\Phi(2)
+  =-\log\E A_\G^{-1}+\log\E A_\G^2.
+\]
+This yields the case \(p=1\) of~\cite[eq.~(3.5)]{KPZ} directly from
+the published result. This proves \eqref{gcost}.
+\end{proof}
+
+\begin{lemma}[Coarse log bound]\label{tail}
+For each fixed \(\gamma\in(0,1)\), a unit-mean free-end mass \(V\) of duration at most \(T_0N\) satisfies
+\[
+                   \|\log V\|_2\le C_{\gamma} N^{\gamma}
+\]
+uniformly over deterministic probability starts, for either pure disorder law and either endpoint convention. With a deterministic initial envelope between \(e^{-K_0}\) and \(e^{K_0}\) the bound acquires an additive \(K_0\).
+\end{lemma}
+\begin{proof}
+Split the walk into at most \(C N^\gamma\) consecutive segments of length at most \(l=\lceil N^{1-\gamma}\rceil\). At the start of a segment, the prefix defines an endpoint probability obtained by normalizing its mass. Conditional on the prefix, the mass multiplier on the segment has deterministic probability start and fresh independent disorder. For the Gaussian comparison at \(w=(1+\gamma/2)v\), we have \(w R_l\to(1+\gamma/2)(1-\gamma)<1\). In the expansion of Lemma~\ref{coll}, relaxing the sum constraint on \(j_1,\ldots,j_k\) to the separate constraints \(1\le j_\ell\le l\) gives \(c_{k,l}\le(\sum_{j=1}^l r_j)^k=R_l^k\), uniformly in the initial probability by the first-factor bound there. Summing \(\sum_{k\ge0}(wR_l)^k\) and allowing the time-zero factor \(1+w\) bounds the segment second moment by \((1+w)/(1-wR_l)\le C_\gamma\). Apply Lemma~\ref{inverse} on each segment with \(\delta=\gamma/2\) to bound the conditional second moment of its negative log by \(C_\gamma\). Its positive log has bounded second moment by its unit conditional mean. Adding segment log multipliers and using Minkowski proves the result. The time convention assigns every included weight to a single segment.
+\end{proof}
+
+\section{The logarithmic cost of erasing the terminal segment}
+Delete the weights at times \(n-m+1,\ldots,n\) in \eqref{model}, retaining all \(n\) walk steps. Denote the resulting mass by \(V_x^h\). It obeys
+\[
+          V_x^h=\sum_y q_m(x-y)U_{n-m}^h(y),\qquad
+          e^{-\|h\|_\infty}V_x^0\le V_x^h\le e^{\|h\|_\infty} V_x^0 .
+\]
+The flat variable has the law of a free-end mass from \(q_m(x-\cdot)\) read backwards, with departure-time weights. The full flat mass likewise has a point start in the reverse convention. This observation is only used in marginal estimates.
+
+\begin{lemma}[Interior bridges]\label{bridge}
+Let \(B_y\) be the normalized partition function over the simple walk bridge from \(y\) at time \(n-m\) to \(x\) at time \(n\), where \(q_m(x-y)>0\). It includes the arrival weights through time \(n\), so \(\E B_y=1\). Write \(u=x-y\). For \(\max(|u_1+u_2|,|u_1-u_2|)\le m/2\), both pure site laws satisfy
+\[
+     \limsup_{N\to\infty}\sup_{y\ {\rm interior}}
+          \big(\E(B_y-1)^2+\E(\log_- B_y)^2\big)\le Ca
+\]
+for \(0<a<a_0\) with constant \(C\) independent of \(a\).
+\end{lemma}
+\begin{proof}
+The rotated one-step increments \((\Delta S^{(1)}+\Delta S^{(2)},\Delta S^{(1)}-\Delta S^{(2)})\) are independent uniform signs. Put \(d_\pm=u_1\pm u_2\) for the specified displacement \(u=x-y\). The interior condition gives \(|d_\pm|\le m/2\). With \(q_m(u)>0\) we also have \(d_\pm\equiv m\pmod 2\). Tilt the two sign laws independently to positive-sign probabilities \(p_\pm=(m+d_\pm)/(2m)\in[1/4,3/4]\). Each specified positive-sign count \(m p_\pm\) is integral and equals its tilted mean. Every path reaching the prescribed endpoint has these same two sign counts, so its conditional bridge law is unchanged.
+
+For \(p\in[1/4,3/4]\), the maximal \(\mathrm{Bin}(\ell,p)\) atom is at most \(C/\sqrt{\ell+1}\); if \(\ell p\) is an integer, its atom is at least \(c/\sqrt{\ell+1}\). Indeed a mode is \(\lfloor(\ell+1)p\rfloor\), and Stirling's upper and lower factorial bounds at the mode give order \([\ell p(1-p)]^{-1/2}\) with absolute constants for large \(\ell\). The finitely many smaller \(\ell\) satisfy the same bounds after enlarging the constants. Write \(p_j^{\rm tilt}\) for the resulting two-dimensional kernel. Taking products of the coordinate estimates gives \(p_m^{\rm tilt}(u)\ge c/(m+1)\) and \(\sup_z p_j^{\rm tilt}(z)\le C/(j+1)\), including the zero probabilities at unreachable sites. Relative to the unconditioned tilted law on its first \(l=m/2\) steps, the bridge has density
+\[
+          \frac{p_{m-l}^{\rm tilt}(u-(S_l-S_0))}{p_m^{\rm tilt}(u)}
+          \le C\,\frac{m+1}{m-l+1}\le 2C .
+\]
+Reading the final half backwards uses the probabilities \(1-p_\pm\) and the admissible displacement \(-u\). The same calculation applies, even when \(l\) is odd. For two independent bridges the half-path density is the product of the two bounded densities.
+
+For two tilted walks whose initial sites agree, the return probability at step \(j\) of the difference walk is at most \(C/(j+1)\). This follows from the two one-dimensional binomial bounds and \(\sum_z q^{\rm tilt}_j(z)^2\le \sup_z q^{\rm tilt}_j(z)\). If \(J_1\) counts collisions in one free half, expand \(e^{bJ_1}\) as the product of \(1+(e^b-1)\ind_{\{\text{collision}\}}\). For each ordered set of \(k\) distinct positive collision times, the Markov property yields a product of return probabilities. Summing over the intercollision gaps gives
+\[
+ E(e^{bJ_1}-1)\le
+       \sum_{k\ge1}\big[C(e^b-1)\log(m+1)\big]^k .
+\]
+A deterministic collision at an included endpoint contributes a factor \(e^b\). The bounded half-bridge density applies to the nonnegative excess \(e^{bJ_1}-1\). For \(b\) a fixed multiple of \(v\), this gives \(O(a)+o_N(1)\) if \(a_0\) is sufficiently small. Cauchy--Schwarz between the two halves then gives \(E_{\rm br} e^{bJ}\le 1+Ca+o_N(1)\) for the full collision count of two bridges. The second moment of \(B_y\) is \(E_{\rm br}(1+v)^J\), also valid at \(2v\) with \(1+2v\). Apply \eqref{gcost} with \(\delta=1\) and this second-moment bound to the auxiliary Gaussian bridge. The doubled variance is used only on this short segment. All estimates are uniform in the interior endpoint.
+\end{proof}
+
+\begin{proposition}[Restoration below the second moment]\label{restore}
+For each \(1<r<2\), bounded \(h\) and fixed upper horizon,
+\[
+ \limsup_{N\to\infty}\sup_x
+    \E\big|\log U_n^h(x)-\log V_x^h\big|^r \le C_{h,r} a^{r/2}
+           \qquad(0<a<a_0).
+\]
+Here \(n=[Nt]\) for fixed \(t>0\). In particular \(m<n\) eventually.
+\end{proposition}
+\begin{proof}
+Condition on the environment through time \(n-m\). The ratio is exactly the mixture
+\[
+ R=\frac{U_n^h(x)}{V_x^h}=\sum_y\pi_y B_y,\qquad
+            \pi_y=\frac{q_m(x-y)U_{n-m}^h(y)}{V_x^h}.
+\]
+The full bridge family is independent of \(\pi\), and the bridges may share disorder across different \(y\). Write \(\mathcal A\) for the endpoints excluded by Lemma~\ref{bridge}. The walk large-deviation bound is \(\sum_{\mathcal A}q_m(x-y)\le C e^{-cm}\). For any \(0<d<c\), using \(\E U_{n-m}^h(y)\le e^{\|h\|_\infty}\) gives
+\[
+ \E\pi(\mathcal A)\le \PP(V_x^h<e^{-dm})+C_he^{-(c-d)m}.
+\]
+By the flat lower envelope, Chebyshev and Lemma~\ref{tail}, this is \(O_{a,\gamma}(N^{2\gamma}/m^2)+O_h(e^{-(c-d)m})\) for every fixed \(\gamma>0\). Choose \(2\gamma<a(2-r)\).
+
+The function \(z\mapsto(\log_-z)^r\) is convex. In the interior Lemma~\ref{bridge} gives \(\E(\log_- B_y)^r\le (Ca+o_N(1))^{r/2}\). For any endpoint, Jensen in the walk bridge gives
+\[
+ \log B_y\ge \beta_N \sum_{j,z}p_{j,z}X_{j,z}-m\lambda_X(\beta_N),
+\]
+where \(p_{j,z}\) are deterministic bridge visit probabilities with \(\sum_zp_{j,z}=1\) at each included time. The sum of their squares is at most \(m\). Therefore \(\E(\log_- B_y)^2\le 2m\beta_N^2+2m^2\lambda_X(\beta_N)^2\). The \(r\)th negative log moment is therefore \(O(m^r)\), whose product with \(\E\pi(\mathcal A)\) tends to zero by our choice of \(\gamma\).
+
+For the upper log use \(g(r)=(r-1)^2/(r+1)\), a convex function with \((\log_+ r)^2\le Cg(r)\), as seen near one and at infinity. In the interior \(\E g(B_y)\le\E(B_y-1)^2\le Ca+o_N(1)\); at every endpoint \(g(r)\le r+1\) gives \(\E g(B_y)\le 2\). Apply conditional Jensen in the mixture for both convex tests and integrate over the past. The edge contributions vanish. The upper logarithm has second moment at most \(Ca+o_N(1)\), hence \(r\)th moment at most \((Ca+o_N(1))^{r/2}\). This proves the estimate for both disorder laws.
+\end{proof}
+
+\section{Influences after terminal erasure}
+In each successive replacement environment, all site weights are independent, each having either the target law or the Gaussian reference law at matched variance \(v\). For a site \(i=(j,z)\), let \(D^h_{x,i}=\partial V_x^h/\partial W_i\); this nonnegative coefficient is independent of \(W_i\). It vanishes for erased sites and satisfies \(D^h_{x,i}\le e^{\|h\|_\infty}D^0_{x,i}\).
+
+\begin{lemma}[Subpolynomial positive moments]\label{hybrid}
+For every fixed even \(k\ge4\) and every \(\epsilon>0\), the \(k\)th raw moment of any point-to-plane mass of duration \(T\le T_0 N\) in any hybrid is at most \(C_{k,\epsilon}N^\epsilon\). The same bound holds after reversal or omission of either endpoint layer.
+\end{lemma}
+\begin{proof}
+Use replicas with \emph{raw} site moments. A negative tail with only a second moment need not give uniformly bounded standardized absolute moments of the centred positive weights. For integers \(3\le j\le k\), Taylor expansion of \(w^j\) around one yields
+\[
+          \E W^j\le 1+\binom j2 v+C_j v^{3/2}.
+\]
+Indeed the remainder after degree two is nonpositive for \(0<w<1\), since the third derivative is nonnegative. For \(w>1\) the remainder has expectation \(O_j(\beta_N^3)\) by \eqref{exp}, since \(\beta_N\to0\) at fixed \(j\). The Gaussian satisfies this same bound. Let \(Y_p=(\ind_{\{\mathrm{success}\}}-p)/\sqrt{p(1-p)}\), with fixed \(0<p<1/2\) sufficiently small. All its centred moments of orders at least three are positive and its third moment tends to infinity as \(p\downarrow0\). The raw \(j\)th moment of \(1+\sqrt v\,Y_p\) is therefore at least \(1+\binom j2v+\binom j3 v^{3/2}\E Y_p^3\). This dominates the raw moments of both site laws simultaneously up to \(k\), with equality at orders one and two. More explicitly, sample \(k\) independent walks and let \(n_i\) be the number of them that use site \(i\) at its time. If \(Z\) is a point-to-plane mass in a hybrid then, writing \(E_{\rm walks}\) for the walk expectation,
+\[
+                  \E Z^k=E_{\rm walks}\!\prod_{i:n_i>0}\E W_i^{n_i}.
+\]
+Independence across sites yields this product even when the walks meet more than once. Each factor is positive and bounded above by the corresponding raw moment of the homogeneous comparator, so the inequality survives the product and the walk expectation. It is positive for large \(N\), and the logarithm of its weight is an affine function of \(Y_p\), hence a normalized exponential weight of a fixed Bernoulli raw law.
+
+Apply Caravenna--Sun--Zygouras \cite[Remark 6.5, eq.~(6.3)]{SHF} to that fixed law. For each fixed even \(k\), their bound on the \(k\)th centred moment has exponent \(k(1-1/r)\) for arbitrary \(r>1\); choose \(r\) close to one and use \(|Z|^k\le 2^{k-1}(1+|Z-1|^k)\). A shorter free-end mass is a conditional expectation of a longer one after averaging future weights. The comparison can consequently use one horizon \(\lceil T_0 N\rceil\); the resulting critical parameter stays bounded. If needed choose a fixed slightly larger window parameter in (6.3), since the comparator's moments are polynomials with nonnegative coefficients in \(\sqrt v\). For the endpoint conventions, condition on the layers strictly before the last and let \(a_z\) be the nonnegative mass arriving at \(z\) before its final weight is applied. Writing \(A=\sum_z a_z\), conditional Jensen gives
+\[
+ \E\!\left[\left(\sum_z a_z W_{T,z}\right)^k\ \middle|\ (a_z)_z\right]
+ \le A^k\sum_z\frac{a_z}{A}\,\E W_{T,z}^k
+ \le A^k\,\sup_z\E W_{T,z}^k .
+\]
+Here \(A\) is the mass with the last weight omitted, and the last factor is uniformly bounded for large \(N\). A starting-site weight multiplies a point-start mass by an independent variable with the same uniform raw-moment bound. These comparisons include either boundary layer, with the empty walk treated separately. Time reversal permutes the independent site laws within the class of hybrids used for these marginal bounds.
+\end{proof}
+
+\begin{proposition}[Small total cubic influence]\label{influence}
+For fixed sufficiently small \(a>0\), uniformly in \(x\) and bounded \(h\),
+\[
+                  \sum_i \E |D^h_{x,i}|^3 \le C_{a,h}N^{-a/3}.
+\]
+The summands may be evaluated in different replacement environments.
+\end{proposition}
+\begin{proof}
+It suffices to take \(h=0\). The squared coefficient at each \(i\) uses only the first two moments of the other site weights. In any hybrid it is therefore equal in expectation to its pure-model value. Summing these expectations marks one collision:
+\[
+        \sum_i \E (D^0_{x,i})^2=M'_{n-m}(v;q_m(x-\cdot))\le C L^3 .
+\]
+Here \(M\) uses the departure convention for the backwards walk. Explicitly, differentiating the replica product replaces the factor \(1+v\) of the marked collision by one, which is exactly the squared coefficient of that site.
+
+For \(j\le n-m\), splitting a walk through \((j,z)\) expresses \(D^0_{x,i}\) as a product involving disjoint times. The first factor is the flat-start mass arriving at \(z\) before multiplication by \(W_i\). Read backwards it is a point-start mass without the endpoint factors. The second is a walk started at \(z\), using weights in \(j+1,\ldots,n-m\), with terminal function \(y\mapsto q_m(x-y)\). This is bounded by \((C/m)\) times the corresponding free-end mass. Lemma~\ref{hybrid} and independence now yield \(\E(D^0_{x,i})^k\le C_{k,\epsilon}m^{-k}N^\epsilon\), including when either segment is empty.
+
+There are \(O(N^3)\) space-time points reachable backwards from \(x\). Split each cubic moment at \(N^{-a/2}\). The total contribution below the cutoff is \(O(N^{-a/2}L^3)\). The remainder is at most \(C N^{3+\epsilon+(k-3)a/2}m^{-k}\). Choose an even \(k>10/a+6\) and \(\epsilon<1/4\). This gives the claim. The comparator law in Lemma~\ref{hybrid} can depend on \(k\); both \(a\) and \(k\) are fixed during the limit \(N\to\infty\).
+\end{proof}
+
+\section{Transfer of log observables and spatial tightness}
+Fix \(a>0\) small and choose \(b=a/24\), \(\tau=N^{-b}\). Choose \(\ell_N\in C^\infty(\R)\) agreeing with \(\log z\) on \([2\tau,N/2]\), constant below \(\tau\) and above \(N\), and satisfying
+\[
+       \|\ell_N\|_\infty\le C L,\qquad
+       \|\ell_N^{(l)}\|_\infty\le C_l\tau^{-l}\quad (1\le l\le3).
+\]
+One may replace \(\ell_N\) on the upper transition by a smooth interpolation in \(z/N\), with total change \(O(1)\).
+
+\begin{lemma}[Replacement and removal of the log cutoff]\label{transfer}
+Fix \(a>0\) as above. For a fixed finite list of times and bounded profiles, the following assertions hold.
+\begin{enumerate}
+\item For a \(C^3\) test \(F\) with bounded first three derivatives, compare vectors of spatial sums of \(\ell_N(V_x^h)\) with deterministic weights of uniformly bounded total absolute mass in each component. The difference of expectations under the target and Gaussian laws is \(O_{a,F}(N^{-a/3}\tau^{-3})\).
+\item Uniformly in \(x,y\), the means and two-point covariances of the \emph{clipped} erased logs differ by \(O_a(N^{-c_a})\) for some \(c_a>0\). The assertion includes coincident points and times. For every \(1<r<2\),
+\[
+    \sup_x \E\big|\log V_x^h-\ell_N(V_x^h)\big|^r\longrightarrow0
+\]
+in either model. In the Gaussian model this assertion also holds at \(r=2\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Replace a site weight while freezing all the others. Component \(j\) is a sum \(\sum_x b_{j,x}\ell_N(V_{j,x})\), where \(V_{j,x}\) is affine in the varied weight with derivative \(D_{j,x,i}\). The third derivative of the full test is bounded by
+\[
+           C_F\tau^{-3}\sum_{j,x}|b_{j,x}|\,D_{j,x,i}^{3}.
+\]
+Indeed the terms involving three first derivatives or a first and a second derivative satisfy the same bound by H\"older's inequality for the positive weights \(|b_{j,x}|\). The constant absorbs their bounded total mass. The Taylor polynomials of degree two about site weight one integrate identically under the two laws. The remaining absolute error is bounded by the displayed quantity times a bounded third absolute moment, since the coefficients depend only on the other sites. Sum using Proposition~\ref{influence}. Using one site variable for every component preserves their spatial and temporal dependence.
+
+For one \(V_x^h\) apply exactly the same argument to a smooth indicator equal to one below \(2\tau\) and zero above \(3\tau\), with derivatives of order \(l\) bounded by \(C_l\tau^{-l}\). In the Gaussian case \(\E (V_x^0)^{-1}\le\E(V_x^0)^2\le CL\), by the Gaussian inequality in the proof of Lemma~\ref{inverse} and Lemma~\ref{coll}. The profile envelope then gives, for both laws,
+\begin{equation}\label{small}
+     \PP(V_x^h<2\tau)\le C_h\tau L+O_a(N^{-a/3}\tau^{-3}),\qquad
+     \PP(V_x^h>N/2)\le 2e^{\|h\|_\infty}/N .
+\end{equation}
+The upper estimate uses the first moment. Thus the probability of a clipping event is \(O_a(N^{-c_a})\) for some \(c_a>0\), since \(3b<a/3\). On this event use the second-moment log bound \(C_{\gamma,h}N^\gamma\) in \(L^2\) from Lemma~\ref{tail}, and the bound \(CL\) for the clipped log. H\"older gives
+\[
+ \E|\log V_x^h-\ell_N(V_x^h)|^r
+    \le C_{\gamma,h,r} (N^\gamma+L)^r N^{-c_a(1-r/2)} .
+\]
+Choose \(\gamma>0\) after fixing \(a,r\) to make this tend to zero. For the Gaussian, \(\E(V_x^h)^{-1}\le C_hL\) and its positive first moment is bounded, so integrating the two log tails gives, for example, \(\|\log V_x^h\|_4\le C_h L\). This gives the Gaussian \(L^2\) unclipping by the same argument.
+
+For clipped pair products differentiate \(\ell_N(V_x)\ell_N(V_y)\) directly; the third derivative is bounded by \(C(1+L)\tau^{-3}(D_{x,i}^3+D_{y,i}^3)\). For individual clipped means use the identity outer test. Proposition~\ref{influence} therefore gives a polynomially small difference for both. Taking covariances costs at most a further factor \(O(L)\) from the means of the clipped logs.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{standalonecompare}]
+It suffices to compare each law to the variance-matched Gaussian.
+First take each weight sequence to have finite support. In one probe the
+mean absolute restoration error is bounded by
+\(\sum_x|b_{i,x}|\sup_z \E|\log U_{[Nt_i]}^{h_i}(z)-\log V_z^{h_i}|\);
+the same bound with the respective single-site error applies to the
+cutoff removal. Lemma~\ref{transfer} bounds the joint replacement
+uniformly over supports by their total absolute masses. For the vector assertion, take an
+arbitrary 1-Lipschitz \(F:\R^k\to\R\) with \(F(0)=0\), and convolve it
+with a smooth probability density supported on a ball of radius \(\epsilon\).
+The smoothed test differs from \(F\) uniformly by at most \(\epsilon\),
+is 1-Lipschitz, and has second and third derivatives bounded by
+\(C_k/\epsilon\) and \(C_k/\epsilon^2\), respectively. The latter
+bounds follow by differentiating the mollifier against the bounded weak
+first derivative. Lemma~\ref{transfer} requires only derivative bounds,
+and translations by the deterministic centring vector preserve them.
+For fixed \(a,\epsilon\) its replacement error therefore tends to zero
+uniformly over these tests. Removal of the log cutoff costs \(o_N(1)\) in
+mean absolute value. Restoring both full vectors costs at most
+\(C\sqrt a+o_N(1)\) in the same norm by Proposition~\ref{restore}.
+All vectors have finite first moment by Lemma~\ref{tail}. The
+Kantorovich--Rubinstein dual formula now gives a limiting upper bound
+\(2\epsilon+C\sqrt a\). Send \(a,\epsilon\downarrow0\) and use the triangle
+inequality for \(X,Y\). For fixed \(N\), all \(\ell^1\) weights are
+admitted by finite truncations converging in \(L^1\), since Lemma~\ref{tail}
+gives a finite first-moment bound uniform in the endpoint. The finite-support
+bounds are uniform, so this passage is valid even when the supports depend on
+\(N\). The case of one flat point evaluation yields the centring comparison,
+using the test \(F(u)=u\). Translating the two laws by their respective flat
+centrings changes their distance by at most
+\(B\sum_i |c_N^X(t_i)-c_N^Y(t_i)|\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a spatial test \(\varphi\in C_c^\infty(\R^2)\), the weights \(b_x=\int_{C_N(x)}\varphi\) satisfy \(\sum_x|b_x|\le\|\varphi\|_1\). Proposition~\ref{standalonecompare} gives the flat centring comparison and convergence of the differences in expectations of bounded Lipschitz tests of every fixed finite vector of paired heights. Lemma~\ref{gaussjoint} below, with no kernel probes, identifies the Gaussian reference limit jointly for the given initial profiles. That lemma uses only marginal Gaussian estimates and the Gaussian flow theorem.
+
+For tightness first work with flat initial data. Fix \(s>0\), choose \(1<r<2\) with \(2(1/r-1/2)<s/2\), and observe the continuous embedding \(L^r(\R^2)\hookrightarrow H^{-s/2}(\R^2)\) by dual Sobolev embedding. Let \(F_N\) be the full flat field centred by its own flat mean. Let \(Y_N^a\) be the clipped erased flat field, likewise centred by its own clipped erased mean. Proposition~\ref{restore}, Lemma~\ref{transfer}, Jensen and Fubini show for \(\chi\in C_c^\infty\) that
+\[
+     \limsup_N \E\|\chi(F_N-Y_N^a)\|_{L^r}^r\le C_{r,\chi}a^{r/2}.
+\]
+This also controls the error in \(H^{-s/2}\).
+
+We use a second-moment estimate for the \emph{clipped} target field. Let \(K_d\) be the Bessel potential kernel of \((1-\Delta)^{-d}\), \(d=s/2\). Its heat-kernel representation \(K_d=\Gamma(d)^{-1}\int_0^\infty q^{d-1}e^{-q}p_q\,dq\), with \(p_q\) the kernel of \(e^{q\Delta}\), gives \(K_d\ge0,\ \|K_d\|_1=1\). For the cellwise-constant centred field \(Y=Y_N^a\), Fubini yields
+\[
+  \E\|\chi Y\|_{H^{-d}}^2
+   =\iint \chi(x)\chi(y)K_d(x-y)\Cov(Y(x),Y(y))\,dx\,dy .
+\]
+The covariances of the clipped fields differ uniformly by \(o(1)\) at each fixed \(a\). Thus the two expected norm squares differ by \(o(1)\|\chi\|_2^2\), using Young's inequality.
+
+To bound the Gaussian clipped-field norms, the full Gaussian \(F_N^\G\) has bounded localized second moments in \(H^{-d}\) by \cite[Lemma 6.4, eq.~(6.12)]{KPZ}. For this law the restoration in Proposition~\ref{restore} also holds in \(L^2\): use the same interior moment bounds and the Gaussian inverse first moment of the flat erased mass, which makes \(\E\pi(\mathcal A)\le C_h L e^{-dm}+C_h e^{-(c-d)m}\). This absorbs the whole edge second moment \(O(m^2)\). Therefore replacing the full Gaussian field by its erased, clipped version costs bounded mean square in local \(L^2\), by Lemma~\ref{transfer}. Since \(\|u\|_{H^{-d}}\le\|u\|_2\), the Gaussian clipped-field norm squares are bounded in expectation. The covariance comparison then bounds the corresponding target clipped-field norm squares. Together with the preceding \(L^r\) restoration and unclipping estimate this gives \(\limsup_N \E\|\chi F_N\|_{H^{-s/2}}^r<\infty\). A single fixed admissible \(a\) suffices at this step. For general \(h\), the pointwise envelope \(|H_N^X(t,h)-H_N^X(t,0)|\le\|h\|_\infty\) gives the same local bound.
+
+Markov's inequality and compactness of the embedding from \(H^{-s/2}\) to \(H^{-s}\) on distributions supported on a common compact set give tightness of each localized field. An exhaustion by smooth cutoffs gives tightness in \(\HS\); coordinatewise tightness is sufficient for a finite product. The joint limits of smooth test pairings identify every subsequential law.
+\end{proof}
+
+\section{The one-point law in the critical window}
+\begin{corollary}[Single-site fluctuations and the spatial height]\label{local-clt}
+Fix \(t>0\) and distinct macroscopic locations \(u_1,\ldots,u_j\in\R^2\). Choose even lattice sites \(x_{i,N}\) with \(\sqrt{2/N}\,x_{i,N}\to u_i\). For flat initial data, under the assumptions of Theorem~\ref{main},
+\[
+ c_N^X(t)=-\tfrac12\log\log N+O(1).
+\]
+Writing \(Y_{i,N}=(\log U_{[Nt]}(x_{i,N})+\tfrac12\log\log N)/\sqrt{\log\log N}\), we have
+\[
+ \big((Y_{i,N})_{i=1}^j,H_N^X(t,0)\big)
+   \ \xrightarrow{\ d\ }\ \big((G_i)_{i=1}^j,\mathscr H_t^\vartheta(0)\big).
+\]
+The \(G_i\) are independent standard normals, independent of the height on the right. The field coordinate has the topology of Theorem~\ref{main}. A bounded deterministic initial height may be used in the point coordinates, by the pointwise multiplicative envelope in \eqref{model}.
+For the point-to-plane partition function
+\(Z_N^X(0)=E_0[\prod_{k=1}^N W_{k,S_k}]\) these same one-point mean and distributional conclusions hold along all integer horizons \(N\).
+For the nearest-neighbour square-lattice walk these give the leading mean and the limiting law asked for by Caravenna, Sun and Zygouras in \cite[Section~11.2, Open Problem~9]{openquestions}. The variance assertion is proved below using the spatially averaged erased mass.
+\end{corollary}
+\begin{proof}
+Start with point-to-plane, arrival-weight Gaussian disorder at the even horizon \(n=[Nt]\). Write \(F=\log Z_n(0)\) and \(K=\log\E e^{2F}\). The point-start second-moment estimate in \cite[Claim B.1 and Lemma 4.3]{KPZ} gives \(K=\log\log N+O(1)\). Chen's Gaussian convexity theorem \cite[Theorem 1]{chen} makes \(\Phi(q)=q^{-1}\log\E e^{qF}\), continued by \(\Phi(0)=\E F\), convex on \(\R\). Set \(D(q)=\Phi(q)-(q-1)K/2\). Since \(\E e^F=1\), \(D(1)=D(2)=0\). Proposition 4.1, equation (4.18) of \cite{KPZ}, applied at \(s=0\), gives \(0\le D(-1)=\log(\E e^{2F}/\E e^{-F})\le C\). Convexity, using the chord on \([-1,1]\) and the extrapolated secant on \([1,2]\), gives \(0\le D(q)\le C\) on \([-1,1]\). Hence \(\E F=-K/2+O(1)\) (also in \cite[Lemma 4.3]{KPZ}). For \(q=z/\sqrt K\) and fixed real \(z\),
+\[
+ \log \E\exp\{q(F+K/2)\}=\tfrac12 z^2+qD(q)\longrightarrow\tfrac12 z^2 .
+\]
+Convergence of the moment generating functions around zero proves the single-site Gaussian limit.
+
+For either disorder law, at any integer horizon \(n\), reverse all lattice disorder layers simultaneously. In the reversed variables the point-ending mass is \(W_{0,x}Z_{n-1}(x)\); the point-to-plane mass used in arrival convention is \(Z_n(x)=Z_{n-1}(x)\sum_z p_zW_{n,z}\) for a random probability \(p\) independent of the final layer. Uniformly over \(x\), the difference of the two logarithms has mean absolute value \(O(\beta_N)\). Indeed \(\E|\log W|=O(\beta_N)\), the positive log part of the final mixture is at most \((\sum p_z W_{n,z}-1)_+\) and has expectation at most \(\sqrt v\), and its negative log part is bounded by \(\sum p_z\log_-W_{n,z}\). Here \(\E|X|<\infty\), \(\lambda(\beta_N)=O(\beta_N^2)\) and \(\sqrt v=O(\beta_N)\) for either law. The same error bound holds after any spatial pairing of bounded total absolute mass, also after separate centring. For an odd horizon \(N\), compare \(Z_N(x)\) to \(Z_{N+1}(x)\) at the same parameter \(\beta_N\); adding the final layer contributes the same mixture error in \(L^1\). Thus the even-horizon comparison at \(n=[N]\) implies the result for the ordinary point-to-plane convention along all \(N\), including the endpoint-omitting convention by deleting one layer.
+
+We prove independence first for the Gaussian point-to-plane fields, denoted \(F_N(u)\) after centring and cellwise extension. They are associated, since each log mass is an increasing function of independent site variables. By \cite[Lemma 6.3, eq.~(6.8), including its lattice clause]{KPZ}, uniformly at fixed \(t\) and fixed limiting critical parameter,
+\[
+ 0\le {\rm Cov}(F_N(u),F_N(w))\le
+ C\big[1+\log(1+\log^+(1/|u-w|))\big],\quad u\ne w .
+\]
+Thus separated point coordinates have covariance \(O(1)\) before normalization. The covariance of any one unscaled point with any compactly supported nonnegative continuous spatial test of \(F_N\) is also \(O(1)\), by local integrability of the kernel. This includes cellwise interpolation. After point normalization all cross covariances between distinct point coordinates and between point and tested field coordinates tend to zero.
+
+For clarity, for two disjoint blocks \(A,B\) of jointly associated variables and real functions \(f,g\) with bounded coordinate derivatives \(a_i,b_l\) in absolute value, association of \(\sum_i a_i A_i\pm f(A)\) and \(\sum_l b_l B_l\pm g(B)\) gives
+\[
+ |{\rm Cov}(f(A),g(B))|\le\sum_{i,l}a_i b_l\,{\rm Cov}(A_i,B_l).
+\]
+Indeed adding the two covariance inequalities with like signs bounds the covariance from below, and adding the two with unlike signs bounds it from above. Apply this to the real and imaginary parts of the characteristic functions, factoring out the point variables successively and retaining the spatial tests in one block. Each signed smooth test \(\varphi\) is the difference of the two nonnegative smooth tests \(\chi+\varphi,\chi\) for a smooth compactly supported majorant \(\chi\ge |\varphi|\). The limiting characteristic function factors into \(j\) standard Gaussian factors and that of the macroscopic height tests. The reversal error just established transfers the conclusion to the original Gaussian point-ending field.
+
+For the target site law use the joint comparison of Lemma~\ref{transfer} and Proposition~\ref{restore}. A point coordinate is a spatial sum with one weight \(1/\sqrt{\log\log N}\), so the total absolute weight stays bounded, uniformly over the chosen sites. The deterministic recentering translates a smooth bounded outer characteristic-function test without changing any derivative bounds. At fixed \(a\) the replacement and unclipping errors tend to zero; restoring the layers in both models then letting \(a\downarrow0\) gives the Gaussian joint law of the test pairings and point coordinates. Theorem~\ref{main} supplies field tightness and its centring comparison \eqref{centering} transfers the mean asymptotic. Marginal tightness of the points and identification by spatial pairings give the displayed field-valued assertion. This argument transfers bounded tests of the target log; its raw negative exponential moments may be infinite.
+\end{proof}
+
+\section{Second moments and the one-point variance}\label{sec:variance}
+\begin{proposition}[Single-site standard deviations]\label{point-variance}
+Under the assumptions of Theorem~\ref{main}, for fixed \(t>0\) and bounded \(h\),
+\[
+ \sup_x\left|
+ {\rm sd}\!\left(\log U_{[Nt]}^{h,X}(x)\right)-
+ {\rm sd}\!\left(\log U_{[Nt]}^{h,\G}(x)\right)\right|\longrightarrow0 .
+\]
+The variances of these log masses are asymptotic to \(\log\log N\), uniformly in \(x\).
+The flat point-to-plane mass \(Z_N^X(0)\) in Corollary~\ref{local-clt}
+also has variance of its logarithm asymptotic to \(\log\log N\) along all integer horizons.
+Together with that corollary this answers the mean, variance and limiting-law questions of
+Caravenna, Sun and Zygouras~\cite[Section~11.2, Open Problem~9]{openquestions},
+for the simple symmetric square-lattice walk and disorder class considered here. Section~1.3 of the lecture notes formulates the question for an irreducible aperiodic walk with identity covariance. Transferring the result to that walk requires further estimates.
+\end{proposition}
+\begin{proof}
+We first improve the coarse lower-tail estimate for a \emph{spatially averaged}
+mass. For a mean-one normalized path sum \(B_X\), let \(B_\G\) have the same
+deterministic path coefficients and Gaussian weights at variance \((1+\delta)v\),
+with \(\delta>0\) fixed. Write \(M=\E B_\G^2\). Lemma~\ref{inverse} gives
+\(\E B_\G^{-1}\le M\) and \(\E(\log_-B_X)^2\le C\E g(\log B_\G)\)
+by \eqref{gcomp} and the pointwise cost inequality in its proof. Since
+\(g(u)\le u_-+u_-^2\) and
+\(\PP(\log_-B_\G>z)\le\min(1,Me^{-z})\) for \(z>0\), integration gives
+\begin{equation}\label{logarithmic-cost}
+ \E(\log_- B_X)^2\le C(1+\log M)^2 .
+\end{equation}
+This remains useful when conditioning a walk on survival costs a polynomial factor.
+
+Reverse the flat erased walk. Its remaining mass has initial distribution
+\(q_m(x-\cdot)\), free endpoint and departure-time weights. Write
+\(H_\pm=\{z:\ \pm(z_1+z_2-x_1-x_2)>0\}\).
+Both half-planes carry initial probability \(p_\pm\ge1/4\) for even \(m\ge2\),
+since the rotated coordinate is a simple sign walk and its central atom is at most \(1/2\).
+Let \(R_\pm\) start from the corresponding conditional initial law and retain only
+paths that stay in \(H_\pm\) at all times, including the last endpoint. Then
+\(V_x^0\ge p_+R_++p_-R_-\), and \(R_+,R_-\) are independent because they use
+disjoint sets of site variables.
+
+To estimate \(R_\pm\), split its walk into \(O(N^\gamma)\) blocks of length
+\(l\le\lceil N^{1-\gamma}\rceil\), for arbitrary fixed \(\gamma\in(0,1)\).
+Conditional on the preceding blocks, let \(\mu\) be the normalized surviving
+endpoint law in its half-plane. The random block multiplier \(P\)
+has mean \(s_\mu\), the probability that the next walk block stays in the half-plane.
+Monotonicity in the starting distance and reflection for the one-dimensional sign walk give
+\[
+ s_\mu\ \ge\ 2^{-l}\binom{l}{\lfloor l/2\rfloor}\ \ge\ c(l+1)^{-1/2}.
+\]
+The conditional path coefficients of \(P/s_\mu\) sum to one. By positivity
+its inflated Gaussian second moment is at most \(s_\mu^{-2}\) times the
+unrestricted free-block second moment with the same start. For
+\(\delta=\gamma/2\), Lemma~\ref{tail}'s collision calculation bounds the latter
+by \(C_\gamma\), including a possible initial collision. Thus \(M\le C_\gamma(l+1)\).
+Applying \eqref{logarithmic-cost} and adding \(-\log s_\mu\) gives
+\(\|\log_-P\|_2\le C_\gamma(1+\log N)\) conditionally. Multiplying the
+successive block multipliers counts each departure weight once, and Minkowski's
+inequality yields \(\|\log_-(p_\pm R_\pm)\|_2\le C_\gamma N^\gamma(1+\log N)\).
+The negative log of \(V_x^0\) is at most the minimum of these two negative logs.
+Independence and \(\min(A,B)^4\le A^2 B^2\) for nonnegative \(A,B\) therefore give,
+using also the bounded first moment for the upper logarithm and the deterministic
+profile envelope,
+\begin{equation}\label{half-plane-fourth}
+ \sup_x\|\log V_x^h\|_4\le C_{\gamma,h}N^\gamma(1+\log N).
+\end{equation}
+This fourth-moment bound concerns only the erased mass.
+
+We can now take \(r=2\) in Proposition~\ref{restore}. Specifically, Markov's
+inequality and \eqref{half-plane-fourth} improve its bad-bridge weight estimate to
+\[
+ \E\pi(\mathcal A)\le C_{\gamma,h}N^{4\gamma}(1+\log N)^4/m^4+C_he^{-c'm}.
+\]
+Taking \(0<\gamma<a/2\) makes its product with the crude \(O(m^2)\) negative-log
+second moment of each bad bridge vanish. The interior bridge and upper-log estimates
+in that proposition already hold at order two. Consequently, in both models,
+\begin{equation}\label{l2-restore}
+ \limsup_N\sup_x \|\log U_{[Nt]}^h(x)-\log V_x^h\|_2\le C_h\sqrt a .
+\end{equation}
+At fixed \(a\), \eqref{small} bounds the probability of a clipping event by
+\(O_a(N^{-c_a})\). Taking \(\gamma<c_a/4\) in \eqref{half-plane-fourth},
+Cauchy--Schwarz on this event gives
+\(\sup_x\|\log V_x^h-\ell_N(V_x^h)\|_2=o(1)\) in both models.
+The diagonal clipped covariance comparison in Lemma~\ref{transfer} implies an
+\(o(1)\) difference of their clipped standard deviations, since
+\(|\sqrt u-\sqrt w|\le\sqrt{|u-w|}\). Within each model,
+\(|{\rm sd}(A)-{\rm sd}(B)|\le\|A-B\|_2\).
+Apply \eqref{l2-restore}, then send \(a\downarrow0\), to obtain the first assertion.
+
+For Gaussian point-to-plane disorder, put \(F=\log Z_{[Nt]}^\G(0)\).
+With \(K,\Phi,D\) from the proof of Corollary~\ref{local-clt},
+\(K=\log\log N+O(1)\) and the convex function \(D\) is uniformly bounded
+on \([-1,1]\) by \cite[Prop.~4.1, eq.~(4.18), and Lemma~4.3]{KPZ}.
+Its two secants at \(0\) give \(|D'(0)|\le C\).
+Taylor expansion at zero gives \(\Phi'(0)=\Var(F)/2\), hence
+\(\Var(F)=K+2D'(0)=\log\log N+O(1)\).
+
+The endpoint-convention adjustment in Corollary~\ref{local-clt} holds in \(L^2\)
+for either disorder law. In fact at a deterministic endpoint
+\(\|\log W\|_2=O(\beta_N)\). At a free endpoint, conditional on its incoming
+probability vector \(p\), let \(A=\sum_zp_z W_z\) use independent fresh weights.
+Then \(\E[(\log_+ A)^2\mid p]\le\E[(A-1)^2\mid p]\le v\) and Jensen gives
+\(\E[(\log_- A)^2\mid p]\le\E(\log_-W)^2=O(\beta_N^2)\).
+These estimates compare reversed departure weights to arrival weights, and compare
+an odd point-to-plane horizon \(N\) to \([N]=N+1\) at the same \(\beta_N\).
+They change standard deviations by \(O(\beta_N)\). The bounded profile changes
+a flat log by at most \(\|h\|_\infty\), hence changes its standard deviation
+by at most that amount. The variance asymptotics follow.
+\end{proof}
+
+\begin{corollary}[Quadratic transport comparison]
+Proposition~\ref{standalonecompare} holds also in the second Wasserstein distance \(W_2\), with the same uniformity over the probes.
+\end{corollary}
+\begin{proof}
+Fix small \(a>0\). Each clipped, erased vector is supported in a ball of radius \(C_{k,B}\log N\). In the smoothing argument of Proposition~\ref{standalonecompare}, take \(\epsilon=N^{-a/64}\) for these clipped vectors. The outer test's first three derivative bounds are \(O(1+\epsilon^{-2})\), and the third-order Taylor comparison in Lemma~\ref{transfer} is linear in these bounds. Its error is therefore \(O_a((1+\epsilon^{-2})N^{-5a/24})\), giving a polynomially small \(W_1\) bound after including the smoothing error. On this common ball, a coupling's squared distance is bounded by the diameter times its distance, hence \(W_2^2\le C_{k,B}(\log N)W_1=o(1)\). Within each disorder use the same environment for the clipped and full vectors. The preceding erased fourth-moment estimate gives \(L^2\) unclipping at fixed \(a\); restoration costs at most \(C_{k,B}\sqrt a+o_N(1)\) in \(L^2\). These bounds are uniform by Minkowski and the total variation constraint. Apply the triangle inequality and let \(a\downarrow0\). Infinite supports follow by finite truncation in \(L^2\) using Lemma~\ref{tail}. Translating by the respective flat centrings gives the centred assertion.
+\end{proof}
+
+\section{The Gaussian coupling and joint convergence with the heat flow}\label{sec:flow}
+For \(0\le b<c\), write \(P_{[Nb],[Nc]}(u,w)\) for the arrival-weighted point-to-point kernel with the same convention as \eqref{model}. Define the measure \(\mathcal Z^{(N)}_{b,c}\) by its density \((N/4)P_{[Nb],[Nc]}(u,w)\) on \(C_N(u)\times C_N(w)\). All interval kernels below are built from the same environment. We first identify the Gaussian joint law needed in Theorem~\ref{main}. Berger et al.\ explicitly explain the extension to several initial profiles in \cite[Remark 6.5]{KPZ}. The following proof includes the linear kernel observables and records the endpoint conventions.
+
+\begin{lemma}[Gaussian identification in the original time orientation]\label{gaussjoint}
+For arbitrary fixed \(t_i>0,\ h_i\in C_b(\R^2),\ \varphi_i\in C_c^\infty(\R^2)\), the Gaussian vector \(\big(\langle H_N^\G(t_i,h_i),\varphi_i\rangle\big)_i\) converges jointly with any finite list of
+\[
+       Q_{j,N}=\langle \mathcal Z^{(N)}_{b_j,c_j},f_j\otimes g_j\rangle,
+       \qquad 0\le b_j<c_j,\quad f_j,g_j\in C_c^\infty(\R^2).
+\]
+Its limit is the vector of heights \(\langle\mathscr H^\vartheta_{t_i}(h_i),\varphi_i\rangle\) and probes \(\langle\mathscr Z^\vartheta_{b_j,c_j}, f_j\otimes g_j\rangle\) constructed on one common SHF. The list of kernel probes may be empty.
+\end{lemma}
+
+\begin{proof}
+Fix \(0<\delta<\min_i t_i\). At \(n_i=[Nt_i]\) retain the disorder only through \(k_i=[N(t_i-\delta)]\), and retain every walk step. The exact smoothed mass and its continuum counterpart, with \(x_N\) the even site whose cell contains \(x\), are
+\begin{align*}
+ A_{i,N}^\delta(x)&=\sum_z q_{n_i-k_i}(x_N-z)\,U^{h_i}_{k_i}(z),\\
+ A_i^\delta(x)&=\int e^{h_i(y)}g_\delta(x-z)\,
+                  \mathscr Z^\vartheta_{0,t_i-\delta}(dy,dz).
+\end{align*}
+Here \(g_\delta\) is the planar Gaussian density with covariance \(\delta I\). Write \(A_{i,N}^{\delta,0},A_i^{\delta,0}\) for the same masses with flat initial height. Define \(F_{i,N}^\delta=\int\varphi_i(x)\log A_{i,N}^\delta(x)\,dx-
+(\int\varphi_i)\E\log A_{i,N}^{\delta,0}(0)\), and define \(F_i^\delta\) analogously. Translation invariance gives a common flat centring at each fixed time and smoothing length.
+
+\emph{Fixed smoothing, finite product tests.}
+Choose any finite list of spatial points in the displayed formulas, including points for the flat masses. The cell local central limit theorem, integrated as in \cite[eqs.~(4.8)--(4.9)]{KPZ}, gives
+\[
+ \sum_z\left|q_{n_i-k_i}(x_N-z)
+             -\int_{C_N(z)}g_\delta(x-y)\,dy\right|=o_N(1).
+\]
+The times \(k_i,n_i\) are both even and \(n_i-k_i=\delta N+O(1)\), so all mass is on the very same even cells; the estimate follows from the local theorem on a compact diffusive region and the walk and Gaussian tail bounds outside. The error in the corresponding mass is \(o_N(1)\) in \(L^1\), since \(\E U_{k_i}^{h_i}(z)\le e^{\|h_i\|_\infty}\). After this replacement each mass is precisely the forward kernel on \((0,t_i-\delta)\) tested against \(e^{h_i}\otimes g_\delta(x-\cdot)\). The factor \(N/4\) in its density converts the first test's cell integral to the cell average in \eqref{model}.
+
+These deterministic tests can be truncated smoothly to compact support. Cutting the terminal Gaussian outside radius \(D\) costs at most \(e^{\|h_i\|_\infty}\) times its \(L^1\) tail in annealed expectation. For a terminal test supported on that fixed compact set, cutting the bounded initial profile outside a ball of radius \(R>D+1\) then costs at most a constant times the maximum probability that a walk of \(k_i\) steps run backwards from the terminal compact set ends outside the initial ball. This probability tends uniformly to zero as \(R\to\infty\) after diffusive rescaling, by the second-moment bound for simple walk. The corresponding continuum errors obey the same estimates from the heat-kernel first moment of the SHF. The bounds also hold for flat initial height. Sign-changing tensor probes require no truncation. Apply \cite[Theorem 9.1, eq.~(9.1)]{SHF}, in the scaling of \cite[Theorem A]{KPZ}, to \emph{all} these compact tests and all the \(Q_{j,N}\) at once. The CSZ interior-weight convention and the arrival convention give the same joint limit: inserting a terminal weight at each terminal site costs at most \(\sqrt v\,\|f\|_1\|g\|_\infty\) in \(L^1\) for a compact tensor test, by conditioning on the earlier weights and using \(\E|W-1|\le\sqrt v\). This proves joint convergence of the finite list of masses and probes, including for distinct \(h_i\) or overlapping time intervals. The argument uses CSZ here for Gaussian disorder.
+
+\emph{Logarithms, integration and centring.}
+For every fixed \(\delta,i\), uniformly in \(N\) large and \(x\),
+\[
+  \E A_{i,N}^\delta(x)\le C_i,\qquad
+  \E (A_{i,N}^\delta(x))^{-1}\le C_{i,\delta}.
+\]
+For the latter, bound from below by \(e^{-\|h_i\|_\infty}A_{i,N}^{\delta,0}(x)\), and apply the Gaussian inverse inequality derived in Lemma~\ref{inverse} to the mean-one flat mass. Its second moment is bounded at fixed \(\delta\): for the backwards start \(\nu=q_{n_i-k_i}(x_N-\cdot)\) every first-collision density satisfies \(\|\nu*q_j\|_2^2\le\|\nu\|_\infty\le C/(\delta N)\). The first-collision expansion and Lemma~\ref{coll} bound the second moment by \(1+C v(k_i+1)L/(\delta N)\), including a possible collision at time zero. This is the forward counterpart of \cite[eqs.~(5.10)--(5.11)]{KPZ}. Portmanteau transfers the positive first and inverse first moment bounds to the limiting masses, proving their strict positivity. Thus cutting each log to \([-M,M]\) costs \(O_{i,\delta}(e^{-M})\) in \(L^1\), uniformly in \(x,N\), and the one-point flat log expectations converge.
+
+For the clipped log, denoted by \(\ell_M\), the Lipschitz constant as a function of the positive mass is at most \(e^M\). At fixed \(\delta\) the \(L^1\) norm of the difference \(A_{i,N}^\delta(x)-A_{i,N}^\delta(x')\) is at most \(C_i\) times the \(\ell^1\) distance between the two translated kernels \(q_{n_i-k_i}\). On the even sublattice this distance is \(O_\delta(|x-x'|+N^{-1/2})\): in each of the two rotated coordinates the unimodal binomial mass has \(\ell^1\) one-step translation difference bounded by twice its maximum \(O((n_i-k_i)^{-1/2})\), and translation by several admissible increments telescopes. The continuum kernels give the same bound without the mesh term. Consequently replacing \(\int\varphi_i\ell_M(A)\) by one evaluation of \(\ell_M(A)\) in each box of a finite mesh of diameter \(\rho\), weighted by the integral of \(\varphi_i\) over the box, has expected error at most \(C_{i,\delta} e^M\|\varphi_i\|_1(\rho+N^{-1/2})\). Compactness of the test support makes this a finite list of evaluations. The finite-dimensional result for the masses, continuous mapping and the bounds just proved give
+\begin{equation}\label{fixedjoint}
+  \big((F_{i,N}^\delta)_i,(Q_{j,N})_j\big)
+       \ \xrightarrow{\ d\ }\
+  \big((F_i^\delta)_i,(\langle\mathscr Z^\vartheta_{b_j,c_j},
+                   f_j\otimes g_j\rangle)_j\big).
+\end{equation}
+Specifically, at fixed \(\delta,M,\rho\) take \(N\to\infty\), then \(\rho\downarrow0\), then \(M\to\infty\). The approximation errors are summed only over the finite height coordinates. The probe coordinates remain untouched in any bounded Lipschitz test of the joint vector.
+
+\emph{Removal of macroscopic smoothing.}
+The marginal estimate in \cite[Lemma 5.3, using (5.4)--(5.5)]{KPZ} gives, for each fixed profile and test,
+\begin{equation}\label{forwarderase}
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+    \E\big|\langle H_N^\G(t_i,h_i),\varphi_i\rangle-F_{i,N}^\delta\big|=0 .
+\end{equation}
+Here is the precise transfer from its point-start convention. For this \emph{marginal} reverse the lattice field through \(n_i\). In the resulting coordinates the full forward product uses layers \(0,\ldots,n_i-1\), and the smoothed product uses \(n_i-k_i,\ldots,n_i-1\). The corresponding products in Lemma 5.3 with starting time zero and terminal time \(t_i\) use \(1,\ldots,n_i\) and \([N\delta]+1,\ldots,n_i\), on the same walk path with terminal density \(f_{N,h_i}\). The complete walk horizon is exactly \(n_i\). Since \(|n_i-k_i-[N\delta]|\le2\), each pair of products differs by insertion or deletion of a bounded number of layers. Inserting a layer into a positive mass changes its log by \(\log\sum_z p_zW_z\), with a probability profile \(p\) depending on all other retained layers and the end weight, independent of this layer. Its positive part has expectation at most \(\sqrt v\) by conditional variance. By Jensen its negative part has expectation at most \(\E\log_-W=O(\beta_{\G,N})\). This also covers a deterministic boundary site. The same estimate applies to the flat mean, and pairing with \(\varphi_i\) costs at most its \(L^1\) norm. Thus the layer convention errors tend to zero at each fixed \(\delta\). Only this scalar error bound used reversal; \eqref{fixedjoint} uses the original, shared forward environment for every coordinate.
+
+Finally, \(F_i^\delta\to\langle\mathscr H^\vartheta_{t_i}(h_i),\varphi_i\rangle\) in probability on the same SHF space by \cite[eqs.~(1.18)--(1.19)]{KPZ}, applied to each \(h_i\) separately. By finite summation this holds jointly in probability while retaining the same realized kernel probes. In a bounded Lipschitz test, \eqref{forwarderase} bounds the error on the lattice side by the sum of the marginal errors, irrespective of correlations with the probes. Take \(N\to\infty\) using \eqref{fixedjoint}, then \(\delta\downarrow0\). This proves the lemma without assuming in advance any multi-profile, joint-with-flow Gaussian height convergence.
+\end{proof}
+
+\begin{corollary}\label{joint}
+The convergence of Theorem~\ref{main} holds jointly with any fixed finite list of the measures \(\mathcal Z^{(N)}_{b_j,c_j}\) in the vague topology. Their limits are the corresponding \(\mathscr Z^\vartheta_{b_j,c_j}\) from the same heat flow used to construct the limiting heights.
+\end{corollary}
+\begin{proof}
+For \(Q_N=\langle\mathcal Z^{(N)}_{b,c},f\otimes g\rangle\) write
+\(f_u=\int_{C_N(u)}f\), \(\bar g_w=(N/4)\int_{C_N(w)}g\). Then
+\(Q_N=\sum_{u,w} f_uP_{[Nb],[Nc]}(u,w)\bar g_w\),
+\(\sum_u|f_u|\le\|f\|_1\), \(\sup_u |f_u|\le4\|f\|_\infty/N\), and \(\sup_w|\bar g_w|\le\|g\|_\infty\).
+It is affine in each site weight. Set \(A_i=|\partial_{W_i}Q_N|\), \(F=\sum |f_u|\) and \(G=\sup|\bar g_w|\). The case \(FG=0\) is trivial. Replace the initial coefficients by \(\nu(u)=|f_u|/F\) and the final coefficients by one to define the positive free-end mass \(B\) over the same interval of length \(T\). Then, term by term in the path formula at each realization, \(A_i\le FG\,\partial_{W_i}B\), with a nonnegative right side. Its squared mean depends only on first and second site moments, so is identical in every hybrid, even when the hybrid changes with \(i\). In a single pure environment, or directly by expanding two walks, a collision at \(i\) multiplies \(B^2\) in expectation by \(1+v\), and differentiation of both path weights removes those two site factors. Hence
+\[
+  \sum_i \E A_i^2
+    \ \le F^2 G^2\sum_i\E(\partial_{W_i} B)^2
+    =F^2G^2\,M'_T(v;\nu)\le C_{f,g,b,c} L^3
+\]
+by Lemma~\ref{coll}. For the higher moments use instead the \(\ell^\infty\) bound on \(f_u\). Summing its positive path kernel backwards from \(i\), and the remaining kernel forwards with the terminal bound on \(\bar g_w\), gives \(A_i\le C_{f,g}N^{-1}Z^-_i Z^+_i\). These free-end factors involve disjoint times, and Lemma~\ref{hybrid} gives \(\E A_i^h\le C_{h,\epsilon}N^{-h+\epsilon}\). Compact supports and a fixed time interval give \(O(N^3)\) reachable space-time sites. Splitting at \(N^{-1/2}\) yields
+\[
+ \sum_i\E A_i^3\le C N^{-1/2}L^3+
+             C_{h,\epsilon}N^{3+(h-3)/2-h+\epsilon}=O(N^{-1/3})
+\]
+for example with \(h=10,\epsilon=1/4\).
+
+Append finitely many \(Q_{j,N}\), with no clipping, to the vector of clipped height tests in Lemma~\ref{transfer}. In the chain rule their second and third derivatives vanish. Products of first and second derivatives involving a probe are bounded by the same weighted sum of cubes plus \(C\sum_j A_{j,i}^3\), times the existing \(C_F\tau^{-3}\), by H\"older's inequality. Thus their inclusion adds \(O(\tau^{-3}N^{-1/3})=o(1)\) to replacement at fixed \(a\). Restoring and unclipping the heights costs only their marginal errors, as in the proof of Theorem~\ref{main}. With the same flat centring that proof therefore compares the joint tested vectors in the two laws. Lemma~\ref{gaussjoint} identifies their limit.
+
+Finally the positive kernel measures are tight in the vague topology already from first moments. On any compact contained in \(K\times K'\) take compact smooth nonnegative majorants \(f\ge1\) on \(K\), \(g\ge1\) on \(K'\). Then \(\E Q_N\le\|f\|_1\|g\|_\infty\) by the walk semigroup. On a compact exhaustion choose summably small Markov tail bounds; measures bounded on every compact of that exhaustion form a relatively compact set in the vague topology. The height tightness from Theorem~\ref{main} and the finite product give joint tightness. Smooth tensor tests determine locally finite measures, by uniform approximation of continuous tests on rectangles and localization, and smooth height tests determine distributions. A countable separating family then identifies each subsequential joint law.
+\end{proof}
+
+\paragraph{Related one-point limits.}
+Gu and Tsai prove a central limit theorem for the logarithm of a local average of the continuum heat flow as its averaging radius decreases~\cite{GT}. Berger et al.\ establish Gaussian small-scale fluctuations of the continuum height after its construction~\cite[Theorem~1.4]{KPZ}. Corollary~\ref{local-clt} concerns the microscopic lattice point itself. Its Gaussian-disorder marginal is a consequence of their one-point moment estimate. Proposition~\ref{standalonecompare} supplies the passage to general site laws before taking a continuum limit.
+
+\paragraph{Scope.}
+The estimates prove spatial distributional convergence at every fixed finite choice of observation times and initial profiles. They leave time-path tightness, spatially correlated site disorder and laws outside \eqref{exp} for further work. Matching the positive weight variance in \eqref{critical} is essential to the comparison: matching only the leading inverse-temperature scale permits shifts of the effective critical parameter.
+
+\paragraph{Contributions and provenance.}
+Dr Richard Clarke directed the investigation, chose the scientific questions and set the criteria for significance. OpenAI Codex and its Astra collaborators developed the proof arguments and drafted the manuscript. Claude conducted a blind independent pass and reviewed an earlier frozen draft. The mathematical review within this research process was performed by AI systems. This private draft has received no independent human specialist review.
+
+\begin{thebibliography}{9}
+\bibitem{KPZ} Q.~Berger, F.~Caravenna, J.~Clark, A.~Dunlap, Y.~Gu, Z.~Liu,
+S.~Nakajima, R.~Sun, L.-C.~Tsai, Z.~Xie and N.~Zygouras.
+\emph{The Critical 2D KPZ Process}. Preprint, 2026.
+\href{https://arxiv.org/abs/2610.31614v1}{arXiv:2610.31614v1}.
+\bibitem{moments} F.~Caravenna, R.~Sun and N.~Zygouras.
+On the moments of the \((2+1)\)-dimensional directed polymer and stochastic heat equation in the critical window. \emph{Communications in Mathematical Physics}.
+\href{https://doi.org/10.1007/s00220-019-03527-z}{doi:10.1007/s00220-019-03527-z}.
+\bibitem{SHF} F.~Caravenna, R.~Sun and N.~Zygouras.
+The critical 2d stochastic heat flow. \emph{Inventiones Mathematicae}, 2023.
+\href{https://doi.org/10.1007/s00222-023-01184-7}{doi:10.1007/s00222-023-01184-7}.
+\bibitem{EW} F.~Caravenna, R.~Sun and N.~Zygouras.
+The two-dimensional KPZ equation in the entire subcritical regime.
+\emph{Annals of Probability}, 2020.
+\href{https://arxiv.org/abs/1812.03911}{arXiv:1812.03911}.
+\bibitem{chen} W.-K.~Chen.
+A Gaussian convexity for logarithmic moment generating functions with
+applications in spin glasses. \emph{Annales de l'Institut Henri Poincar\'e,
+Probabilit\'es et Statistiques} \textbf{62} (2026), 195--206.
+\href{https://doi.org/10.1214/24-AIHP1527}{doi:10.1214/24-AIHP1527}.
+\bibitem{GT} Y.~Gu and L.-C.~Tsai. \emph{Log Log Fluctuations of the Stochastic Heat Flow}. Preprint, 2026.
+\href{https://arxiv.org/abs/2603.03246}{arXiv:2603.03246}.
+\bibitem{openquestions} F.~Caravenna, R.~Sun and N.~Zygouras.
+\emph{The Critical 2d Stochastic Heat Flow and Related Models}.
+Lecture notes, version 3, May 2026.
+\href{https://arxiv.org/abs/2412.10311v3}{arXiv:2412.10311v3}.
+\end{thebibliography}
+\end{document}
