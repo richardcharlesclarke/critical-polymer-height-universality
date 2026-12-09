@@ -4,10 +4,10 @@
   "name": "Disorder universality and one-point fluctuations of the critical two-dimensional polymer height",
   "datePublished": "2026-11-27",
   "inLanguage": "en",
-  "version": "1.0.0",
-  "url": "https://github.com/richardcharlesclarke/critical-polymer-height-universality/releases/tag/v1.0.0",
+  "version": "2.3.0",
+  "url": "https://github.com/richardcharlesclarke/critical-polymer-height-universality/releases/tag/v2.3.0",
   "creativeWorkStatus": "Preprint",
-  "description": "Comparison of log partition functions of the critical two-dimensional directed polymer at matched weight variance, and its consequences for the continuum height and single-site fluctuations on the simple symmetric square lattice.",
+  "description": "Comparison of log partition functions of the critical two-dimensional directed polymer at matched weight variance, and its consequences for the continuum height and single-site fluctuations on the simple symmetric square lattice; one-sided single-site bounds and fractional-moment universality that do not use the preprint of Berger et al.",
   "contributor": {
     "@type": "Role",
     "roleName": "Research direction and correspondence",
@@ -18,17 +18,18 @@
       "email": "richardcharlesclarke@gmail.com"
     }
   },
-  "creditText": "Dr Richard Clarke directed the research. OpenAI Codex and its Astra collaborators developed the proof arguments and drafted the manuscript. Claude performed an independent AI review.",
+  "creditText": "Dr Richard Clarke directed the research. OpenAI Codex and its Astra collaborators developed the proof arguments of version 1.0.0 and drafted the manuscript. Claude made the later revisions and prepared the statements and proofs of Corollary 7.3, Theorem 7.4 and Corollaries 7.5-7.6. All review so far has been by AI systems.",
   "encoding": [
     {
       "@type": "MediaObject",
       "encodingFormat": "application/pdf",
-      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v1.0.0/manuscript.pdf"
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v2.3.0/manuscript.pdf"
     },
     {
       "@type": "MediaObject",
       "encodingFormat": "application/x-tex",
-      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v1.0.0/manuscript.tex"
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v2.3.0/manuscript.tex"
     }
-  ]
+  ],
+  "dateModified": "2026-12-09"
 }
