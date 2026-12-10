@@ -1,34 +1,51 @@
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "name": "Disorder universality and one-point fluctuations of the critical two-dimensional polymer height",
+  "name": "Disorder universality of the critical two-dimensional polymer height at the lattice scale",
   "datePublished": "2026-11-27",
   "inLanguage": "en",
-  "version": "2.3.1",
-  "url": "https://github.com/richardcharlesclarke/critical-polymer-height-universality/releases/tag/v2.3.1",
+  "version": "3.0.1",
+  "url": "https://github.com/richardcharlesclarke/critical-polymer-height-universality/releases/tag/v3.0.1",
   "creativeWorkStatus": "Preprint",
-  "description": "Comparison of log partition functions of the critical two-dimensional directed polymer at matched weight variance, and its consequences for the continuum height and single-site fluctuations on the simple symmetric square lattice; one-sided single-site bounds and fractional-moment universality that do not use the preprint of Berger et al.",
-  "contributor": {
-    "@type": "Role",
-    "roleName": "Research direction and correspondence",
-    "contributor": {
-      "@type": "Person",
-      "name": "Richard Clarke",
-      "honorificPrefix": "Dr",
-      "email": "richardcharlesclarke@gmail.com"
+  "description": "Comparison of log partition masses of the critical two-dimensional directed polymer on the simple symmetric square lattice under two disorder laws at matched weight variance, down to single lattice sites, with fractional-moment universality and one-sided single-site bounds, all from published inputs; and, assuming results of the preprint of Berger et al. (arXiv:2610.31614) stated as hypotheses (K1)-(K5), convergence of the centred height to the critical KPZ height and the single-site Gaussian law on the sqrt(log log N) scale.",
+  "author": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "OpenAI Codex",
+      "description": "AI system and author. OpenAI Codex agents running the model gpt-6.2-astra developed the proof arguments of version 1.0.0 and drafted the manuscript.",
+      "creator": {
+        "@type": "Organization",
+        "name": "OpenAI"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Claude",
+      "description": "AI system and author. Claude made the later revisions (Version 2 was prepared by Claude Opus 5.5), wrote the statements and proofs of Corollary 7.3, Theorem 7.4 and Corollaries 7.5-7.6, and prepared versions 3.0 and 3.0.1.",
+      "creator": {
+        "@type": "Organization",
+        "name": "Anthropic"
+      }
     }
+  ],
+  "accountablePerson": {
+    "@type": "Person",
+    "name": "Richard Clarke",
+    "description": "Directed the research and takes responsibility for its content. Not an author; wrote none of the mathematics, proofs or text.",
+    "affiliation": "Independent researcher, Colchester, United Kingdom",
+    "email": "richardcharlesclarke@gmail.com"
   },
-  "creditText": "Dr Richard Clarke directed the research. OpenAI Codex and its Astra collaborators developed the proof arguments of version 1.0.0 and drafted the manuscript. Claude made the later revisions and prepared the statements and proofs of Corollary 7.3, Theorem 7.4 and Corollaries 7.5-7.6. All review so far has been by AI systems.",
+  "creditText": "This paper is AI-authored: its mathematics, proofs and text were written by the AI systems OpenAI Codex and Claude (Anthropic). Richard Clarke directed the research and takes responsibility for its content; he is not an author and wrote none of the mathematics, proofs or text. OpenAI Codex agents running the model gpt-6.2-astra developed the proof arguments of version 1.0.0 and drafted the manuscript. Claude (Anthropic) made the later revisions; Version 2 was prepared by Claude Opus 5.5. Claude also wrote the statements and proofs of Corollary 7.3, Theorem 7.4 and Corollaries 7.5-7.6, and prepared versions 3.0 and 3.0.1. All mathematical review has been by AI systems, and the paper has received no independent human specialist review.",
   "encoding": [
     {
       "@type": "MediaObject",
       "encodingFormat": "application/pdf",
-      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v2.3.1/manuscript.pdf"
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v3.0.1/manuscript.pdf"
     },
     {
       "@type": "MediaObject",
       "encodingFormat": "application/x-tex",
-      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v2.3.1/manuscript.tex"
+      "contentUrl": "https://raw.githubusercontent.com/richardcharlesclarke/critical-polymer-height-universality/v3.0.1/manuscript.tex"
     }
   ],
   "dateModified": "2026-12-10"
